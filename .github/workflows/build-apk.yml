@@ -26,9 +26,8 @@ jobs:
 
       - uses: android-actions/setup-android@v3
 
-      # No lockfile ships in this source, so npm ci cannot be used here.
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        run: npm ci
 
       - name: Sync the web bundle into the Android project
         run: npx cap sync android
