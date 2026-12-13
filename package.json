@@ -1,0 +1,53 @@
+{
+  "name": "hassa",
+  "productName": "Hassa",
+  "version": "1.0.0",
+  "description": "Hassa - teacher centre management (Egypt)",
+  "main": "electron/main.js",
+  "author": "Mohamed",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173",
+    "start": "electron .",
+    "dist:win": "npm run build && electron-builder --win zip --x64"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.2.4",
+    "jsqr": "^1.4.0",
+    "qrcode": "^1.5.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "sql.js": "^1.13.0"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.2.4",
+    "@capacitor/cli": "^6.2.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8",
+    "puppeteer-core": "^23.11.1",
+    "vite": "^5.4.11"
+  },
+  "build": {
+    "appId": "com.hassa.centre",
+    "productName": "Hassa",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "zip"
+      ],
+      "signAndEditExecutable": false,
+      "icon": "build/icon.ico"
+    }
+  }
+}

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+  <meta name="theme-color" content="#0F1F1C" />
+  <title>حصة — مسح الحضور</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- setup -->
+    <section id="screen-setup" class="screen active">
+      <div class="setup-wrap">
+        <div class="brand">
+          <div class="mark"></div>
+          <div>
+            <div class="brand-name">حصة</div>
+            <div class="brand-sub">مسح الحضور بالكود</div>
+          </div>
+        </div>
+        <p class="muted small">اربط التطبيق باللاب اللي عليه نظام السنتر. الاتنين لازم يكونوا على نفس شبكة الواي فاي.</p>
+        <label class="label">عنوان السيرفر</label>
+        <input id="in-url" class="input" dir="ltr" inputmode="url" placeholder="http://192.168.1.10:7717" />
+        <label class="label">كود الربط</label>
+        <input id="in-key" class="input" dir="ltr" inputmode="numeric" placeholder="6 أرقام" />
+        <button id="btn-connect" class="btn primary block">اتصال</button>
+        <button id="btn-pair-scan" class="btn block">امسح كود الربط من شاشة اللاب</button>
+        <div id="setup-msg" class="msg"></div>
+        <div class="hint">تلاقي العنوان والكود في الإعدادات ← الموبايل والربط على اللاب.</div>
+      </div>
+    </section>
+
+    <!-- sessions -->
+    <section id="screen-home" class="screen">
+      <header class="bar">
+        <div>
+          <div class="bar-title">حصص النهارده</div>
+          <div id="home-date" class="bar-sub"></div>
+        </div>
+        <span id="home-dot" class="dot-live"></span>
+      </header>
+      <div id="sessions" class="list"></div>
+      <div class="foot">
+        <button id="btn-refresh" class="btn small">تحديث</button>
+        <button id="btn-setup" class="btn small ghost">تغيير الاتصال</button>
+      </div>
+    </section>
+
+    <!-- scan -->
+    <section id="screen-scan" class="screen scan">
+      <video id="video" playsinline muted></video>
+      <div class="frame"><div></div></div>
+      <header class="scan-bar">
+        <button id="btn-back" class="icon-btn">‹</button>
+        <div class="scan-title">
+          <div id="scan-group">—</div>
+          <div id="scan-count" class="scan-sub">0 / 0</div>
+        </div>
+      </header>
+      <div id="banner" class="banner"></div>
+      <div class="sheet">
+        <div class="sheet-head">
+          <span>آخر عمليات المسح</span>
+          <button id="btn-manual" class="btn tiny">إدخال يدوي</button>
+        </div>
+        <div id="manual-box" class="manual hidden">
+          <input id="in-code" class="input" dir="ltr" placeholder="ST-1001" />
+          <button id="btn-code" class="btn primary small">تسجيل</button>
+        </div>
+        <div id="feed" class="feed"><div class="empty">لسه مفيش مسح</div></div>
+      </div>
+    </section>
+
+  </div>
+  <script src="jsQR.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

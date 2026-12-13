@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">حصة</string>
+    <string name="title_activity_main">حصة</string>
+    <string name="package_name">com.hassa.scanner</string>
+    <string name="custom_url_scheme">com.hassa.scanner</string>
+</resources>

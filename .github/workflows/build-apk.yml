@@ -1,0 +1,60 @@
+name: Build APK
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+
+      # No lockfile ships in this source, so npm ci cannot be used here.
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Sync the web bundle into the Android project
+        run: npx cap sync android
+
+      - name: Build release APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon
+
+      - name: Collect APK
+        run: |
+          set -e
+          mkdir -p out
+          cp android/app/build/outputs/apk/release/app-release.apk "out/Hassa-Scanner-${GITHUB_REF_NAME#v}.apk"
+          ls -l out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hassa-scanner-apk
+          path: out/*.apk
+          if-no-files-found: error
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: out/*.apk
+          generate_release_notes: true

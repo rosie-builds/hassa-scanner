@@ -1,0 +1,7 @@
+{
+  "appId": "com.hassa.scanner",
+  "appName": "حصة",
+  "webDir": "mobile/www",
+  "android": { "allowMixedContent": true, "webContentsDebuggingEnabled": true },
+  "server": { "androidScheme": "https", "cleartext": true }
+}
